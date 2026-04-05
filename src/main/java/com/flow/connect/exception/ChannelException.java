@@ -1,0 +1,12 @@
+package com.flow.connect.exception;
+
+public class ChannelException extends Exception {
+
+    public ChannelException(String message) {
+        super(message);
+    }
+
+    public ChannelException(String message, Throwable cause) {
+        super(message, cause);
+    }
+}
