@@ -24,6 +24,14 @@ public interface CommunicationChannel {
 
     QueryResult query(QueryRequest request) throws ChannelException;
 
+    /**
+     * Close the communication channel and release all associated resources.
+     * This method is idempotent—it can be called multiple times safely.
+     *
+     * @throws ChannelException if an error occurs during resource cleanup
+     */
+    void close() throws ChannelException;
+
     default boolean supports(ChannelOperation operation) {
         return true;
     }

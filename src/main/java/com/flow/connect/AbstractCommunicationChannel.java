@@ -14,7 +14,7 @@ import com.flow.connect.model.PullResult;
 import com.flow.connect.model.QueryRequest;
 import com.flow.connect.model.QueryResult;
 
-public abstract class AbstractCommunicationChannel implements CommunicationChannel {
+public abstract class AbstractCommunicationChannel implements CommunicationChannel, AutoCloseable {
 
     private final String channelId;
     private final Set<ChannelOperation> supportedOperations;
@@ -92,6 +92,31 @@ public abstract class AbstractCommunicationChannel implements CommunicationChann
             throw new ChannelException("Channel '" + channelId + "' does not support operation " + operation + ".");
         }
     }
+
+    /**
+     * Close the channel and release resources. Implementations should override
+     * doClose() to perform resource-specific cleanup (e.g., closing HTTP connections,
+     * clearing tokens, etc.). The base class will handle markDisconnected() after this
+     * method completes.
+     *
+     * @throws ChannelException if an error occurs during cleanup
+     */
+    @Override
+    public final void close() throws ChannelException {
+        try {
+            doClose();
+        } finally {
+            markDisconnected();
+        }
+    }
+
+    /**
+     * Template method for subclasses to implement resource cleanup.
+     * Called by the final close() method before marking channel as disconnected.
+     *
+     * @throws ChannelException if an error occurs during cleanup
+     */
+    protected abstract void doClose() throws ChannelException;
 
     protected abstract void doConnect(ChannelConfiguration configuration) throws ChannelException;
 

@@ -3,7 +3,7 @@
 
     <groupId>com.flow.connect</groupId>
     <artifactId>flow-connect-api</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
     <name>flow-connect-api</name>
     <description>Abstractions for integrating communication channels with external systems.</description>
 
