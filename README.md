@@ -8,6 +8,11 @@ This project provides a small Java API for defining communication channels to ex
 mvn clean package
 ```
 
+Use `mvn clean install` to make the JAR available to sibling FlowConnect projects
+locally, and push a version tag to publish it to GitHub Packages. See
+[BUILD.md](BUILD.md) for local installation, GitHub Packages publishing, and
+consumer authentication details.
+
 ## Main API
 
 The central interface is `CommunicationChannel` in the `com.flow.connect` namespace. It exposes four core actions:
